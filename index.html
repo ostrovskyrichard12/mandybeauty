@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandy Beauty | Kozmetický Salón Vrútky</title>
+    <meta name="description" content="Mandy Beauty v meste Vrútky - Špičkové kozmetické služby, čistenie pleti, hydrabrázia, IPL odstraňovanie chĺpkov a laminácia mihalníc. Rezervujte si svoj termín v prémiovom salóne.">
+    <meta name="keywords" content="Mandy Beauty, kozmetika Vrútky, salón krásy Vrútky, čistenie pleti, hydrabrázia, IPL epilácia, laminácia mihalníc, Martin">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #FAFAF8;
+            --bg-surface: #FFFFFF;
+            --bg-accent: #F4EFEA;
+            --text-primary: #1A1817;
+            --text-muted: #6B6560;
+            --accent-gold: #C5A059;
+            --accent-gold-hover: #B08C46;
+            --accent-rose: #E8D8CE;
+            --border-light: #EFEBE4;
+            --font-heading: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Layout Container */
+        .container {
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Header / Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(250, 250, 248, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(229, 222, 214, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            border-radius: 0px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            border-color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 130px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #FAFAF8 0%, #F5EFE8 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 520px;
+            font-weight: 300;
+        }
+
+        .hero-rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            margin-bottom: 32px;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+        }
+
+        .rating-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image-main {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-badge-overlay {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            background: var(--bg-surface);
+            padding: 30px;
+            border: 1px solid var(--border-light);
+            max-width: 240px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .hero-badge-number {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .hero-badge-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Section Title Block */
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 3.5vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--bg-surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            position: relative;
+        }
+
+        .about-img-1 {
+            grid-column: 1 / span 9;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .about-img-2 {
+            grid-column: 6 / span 7;
+            grid-row: 1;
+            margin-top: 100px;
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border: 8px solid var(--bg-surface);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            z-index: 2;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-top: 4px;
+        }
+
+        .feature-title {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--bg-main);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            padding: 40px 32px;
+            border: 1px solid var(--border-light);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0%;
+            background: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .service-text {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .service-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--bg-surface);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+        }
+
+        .gallery-item-1 { grid-column: span 4; }
+        .gallery-item-2 { grid-column: span 4; }
+        .gallery-item-3 { grid-column: span 4; }
+        .gallery-item-4 { grid-column: span 6; height: 380px; }
+        .gallery-item-5 { grid-column: span 6; height: 380px; }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 24, 23, 0.4);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background-color: var(--bg-accent);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--bg-surface);
+            padding: 40px;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-stars {
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .review-quote {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .author-source {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact & Info Section */
+        .contact {
+            background-color: var(--bg-surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .info-card {
+            background: var(--bg-main);
+            padding: 40px;
+            border: 1px solid var(--border-light);
+        }
+
+        .info-title {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-accent);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .info-val {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            padding: 80px 0 40px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            color: #A09A95;
+            font-size: 0.88rem;
+            max-width: 300px;
+            font-weight: 300;
+        }
+
+        .footer-heading {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #D0C9C0;
+            font-size: 0.88rem;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #807A75;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-grid, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-image-main {
+                height: 450px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-surface);
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                border-bottom: 1px solid var(--border-light);
+                transform: translateY(-150%);
+                transition: var(--transition-smooth);
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .about-images {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .about-img-2 {
+                margin-top: -60px;
+                width: 80%;
+                margin-left: auto;
+            }
+
+            .gallery-item-1, .gallery-item-2, .gallery-item-3, 
+            .gallery-item-4, .gallery-item-5 {
+                grid-column: span 12;
+                height: 280px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Mandy <span>Beauty</span></a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">O nás</a></li>
+                <li><a href="#services" class="nav-link">Služby</a></li>
+                <li><a href="#gallery" class="nav-link">Galéria</a></li>
+                <li><a href="#reviews" class="nav-link">Hodnotenia</a></li>
+                <li><a href="#contact" class="nav-link">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="tel:0915832513" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Zavolať</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content fade-in">
+                <span class="hero-tagline">Exkluzívny Kozmetický Salón Vrútky</span>
+                <h1 class="hero-title">Objavte prirodzenú krásu Vašej pleti</h1>
+                
+                <div class="hero-rating-badge">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="rating-text">5.0 / 5.0 Hodnotenie Google (78+ recenzií)</span>
+                </div>
+
+                <p class="hero-description">
+                    Profesionálna starostlivosť o pleť, najmodernejšia hydrabrázia, precízne čistenie pleti a IPL epilácia v komornom a elegantnom prostredí v srdci Vrútok.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="tel:0915832513" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Objednať sa</a>
+                    <a href="#services" class="btn btn-outline">Prehľad Služieb</a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper fade-in">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80" alt="Mandy Beauty Salón" class="hero-image-main">
+                <div class="hero-badge-overlay">
+                    <div class="hero-badge-number">100%</div>
+                    <div class="hero-badge-label">Individuálny prístup & Prémiová starostlivosť</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding about" id="about">
+        <div class="container about-grid">
+            <div class="about-images fade-in">
+                <img src="https://images.unsplash.com/photo-1512290900673-70020083e9b0?auto=format&fit=crop&w=800&q=80" alt="Pleťové ošetrenie" class="about-img-1">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Detail ošetrenia pleti" class="about-img-2">
+            </div>
+
+            <div class="about-content fade-in">
+                <span class="section-subtitle">O našom salóne</span>
+                <h2 class="section-title">Dokonalý relax a žiarivá pleť, ktorú si zamilujete</h2>
+                <p class="section-description">
+                    Salón **Mandy Beauty** na ulici Horná 13 vo Vrútkach je miestom, kde sa spája odbornosť, moderná kozmetická technológia a neopakovateľný pocit relaxácie. Naším cieľom je dopriať Vašej pleti zdravie, sviežosť a mladistvý vzhľad.
+                </p>
+
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-sparkles feature-icon"></i>
+                        <div>
+                            <h4 class="feature-title">Moderné Technológie</h4>
+                            <p class="feature-desc">Hydrabrázia & IPL odstraňovanie chĺpkov s maximálnou účinnosťou.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-heart feature-icon"></i>
+                        <div>
+                            <h4 class="feature-title">Osobný Prístup</h4>
+                            <p class="feature-desc">Každá pleť je jedinečná, preto každé ošetrenie prispôsobujeme na mieru.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding services" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-subtitle">Naša Ponuka</span>
+                <h2 class="section-title">Špecializované Kozmetické Služby</h2>
+                <p class="section-description">Vyberte si z ponuky špičkových ošetrení zameraných na regeneráciu, vyhladenie a zvýraznenie Vašej prirodzenej krásy.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-feather"></i>
+                    </div>
+                    <h3 class="service-title">Hĺbkové Čistenie Pleti</h3>
+                    <p class="service-text">Dôkladné a šetrné vyčistenie pórov, odstránenie nečistôt a odumretých buniek. Zanecháva pleť sviežu, jemnú a vyživenú.</p>
+                    <span class="service-tag">Kompletná starostlivosť</span>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="service-title">Hydrabrázia</h3>
+                    <p class="service-text">Inovatívne prístrojové ošetrenie pre intenzívnu hydratáciu, hĺbkový peeling a omladenie pleti bez podráždenia.</p>
+                    <span class="service-tag">Prístrojové ošetrenie</span>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="service-title">IPL Epilácia</h3>
+                    <p class="service-text">Trvalé a bezbolestné odstraňovanie chĺpkov pomocou intenzívneho pulzného svetla pre dokonale hladkú pokožku.</p>
+                    <span class="service-tag">Trvalé výsledky</span>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="service-title">Laminácia Mihalníc</h3>
+                    <p class="service-text">Šetrné vyzdvihnutie, natočenie a zvýraznenie vlastných mihalníc pre hlboký a prirodzene elegantný pohľad.</p>
+                    <span class="service-tag">Zvýraznenie pohľadu</span>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="service-title">Kozmetická Masáž Pleti</h3>
+                    <p class="service-text">Relaxačná masáž tváre, krku a dekoltu, ktorá zlepšuje mikrocirkuláciu, spevňuje kontúry a odplavuje stres.</p>
+                    <span class="service-tag">Omladenie & Relax</span>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="service-title">Špeciálne Kúry Na Mieru</h3>
+                    <p class="service-text">Cielená starostlivosť navrhnutá presne pre potreby aknotickej, zrelej alebo citlivej pleti.</p>
+                    <span class="service-tag">Individuálny program</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding gallery" id="gallery">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-subtitle">Atmosféra & Výsledky</span>
+                <h2 class="section-title">Galéria Násho Salónu</h2>
+                <p class="section-description">Náhľad do nášho priestoru a kozmetických procedúr vo Vrútkach.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item-1 fade-in">
+                    <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80" alt="Salón interiér" class="gallery-img">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus fa-2x"></i></div>
+                </div>
+                <div class="gallery-item gallery-item-2 fade-in">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80" alt="Kozmetické produkty" class="gallery-img">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus fa-2x"></i></div>
+                </div>
+                <div class="gallery-item gallery-item-3 fade-in">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Starostlivosť o riasy" class="gallery-img">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus fa-2x"></i></div>
+                </div>
+                <div class="gallery-item gallery-item-4 fade-in">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1000&q=80" alt="Hydrabrázia ošetrenie" class="gallery-img">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus fa-2x"></i></div>
+                </div>
+                <div class="gallery-item gallery-item-5 fade-in">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80" alt="Kozmetický salón zážitok" class="gallery-img">
+                    <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus fa-2x"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reviews" id="reviews">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-subtitle">Spokojné Klientky</span>
+                <h2 class="section-title">Co o nás hovoria zákazníčky</h2>
+                <p class="section-description">Sme hrdí na 100% hodnotenie na základe viac ako 78 reálnych Google recenzií.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">"Maximálna spokojnosť! Profesionálny prístup, úžasné čistenie pleti a veľmi príjemné prostredie. Odchádzala som zrelaxovaná a s krásnou pleťou."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <div class="author-name">Michaela K.</div>
+                            <div class="author-source">Google Ověřeno</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">"Hydrabrázia aj laminácia mihalníc dopadli nad moje očakávania. Salón Mandy Beauty navštevujem pravidelne a inam by som už nešla!"</p>
+                    <div class="review-author">
+                        <div class="author-avatar">Z</div>
+                        <div>
+                            <div class="author-name">Zuzana B.</div>
+                            <div class="author-source">Google Ověřeno</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">"Neskutočne milá kozmetička, precízna práca a skvelé odborné rady pre starostlivosť o pleť na doma. Určite odporúčam všetkým."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">L</div>
+                        <div>
+                            <div class="author-name">Lenka T.</div>
+                            <div class="author-source">Google Ověřeno</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact" id="contact">
+        <div class="container contact-grid">
+            <div class="info-card fade-in">
+                <h3 class="info-title">Navštívte Nás</h3>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Adresa</div>
+                            <div class="info-val">Horná 13, 038 61 Vrútky</div>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Telefón</div>
+                            <div class="info-val"><a href="tel:0915832513">0915 832 513</a></div>
+                        </div>
+                    </li>
+
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Otváracie hodiny</div>
+                            <div class="info-val">Pondelok – Piatok: 08:00 – 18:00<br><small style="color:var(--text-muted); font-weight:normal;">(Na objednávky)</small></div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div style="margin-top: 36px;">
+                    <a href="tel:0915832513" class="btn btn-primary" style="width: 100%; text-align: center;">
+                        <i class="fa-solid fa-phone"></i> Zavolať a Objednať sa
+                    </a>
+                </div>
+            </div>
+
+            <div class="map-container fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2618.337851210168!2d18.9189285!3d49.0906232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4714f31c23cb3a33%3A0xb3a826dbf3f4c029!2zSG9ybsOhIDEzLCAwMzggNjEgVnLDunRreQ!5e0!3m2!1ssk!2ssk!4v1700000000000!5m2!1ssk!2ssk" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Mandy <span>Beauty</span></a>
+                    <p class="footer-desc">
+                        Špičkový kozmetický salón vo Vrútkach zameraný na kvalitnú starostlivosť o pleť, hydrabráziu, IPL epiláciu a lamináciu mihalníc.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Rýchle Odkazy</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">O nás</a></li>
+                        <li><a href="#services">Služby</a></li>
+                        <li><a href="#gallery">Galéria</a></li>
+                        <li><a href="#reviews">Hodnotenia</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Služby</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Čistenie Pleti</a></li>
+                        <li><a href="#services">Hydrabrázia</a></li>
+                        <li><a href="#services">IPL Epilácia</a></li>
+                        <li><a href="#services">Laminácia Mihalníc</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Kontakt</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot" style="color:var(--accent-gold); margin-right:8px;"></i> Horná 13, Vrútky</li>
+                        <li><i class="fa-solid fa-phone" style="color:var(--accent-gold); margin-right:8px;"></i> 0915 832 513</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mandy Beauty. Všetky práva vyhradené.</p>
+                <p>Kozmetický Salón Vrútky & Martin</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Scroll Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
